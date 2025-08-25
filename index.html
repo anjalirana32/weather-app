@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Weather App</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	
+	<div class="card">
+		<div class="search">
+			<input type="text" placeholder="enter city name" spellcheck="false">
+			<button><img src="https://imgs.search.brave.com/GfyzHBSyRk4tL8y6kYvCYjE5dAGMZjtRyS2M_R7xkqQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTY2/NjcyMTgzL3Bob3Rv/L2lzb2xhdGVkLXNo/b3Qtb2YtbWFnbmlm/eWluZy1nbGFzcy1v/bi13aGl0ZS1iYWNr/Z3JvdW5kLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz01LVBi/MnA5WUlyYWllUU04/RFBpMGJuSVo3QjZ2/b1N3T3ppZTBXMm03/YU1JPQ"></button>
+		</div>
+		<div class="error">
+			<p>Invalid city name</p>
+		</div>
+		<div class="weather">
+			<img src="https://imgs.search.brave.com/XZCZqL9vjvNk_eUCN-wTguK5gK8LfjwFW_uTlsouJYE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTI4/OTQyODI2MC92ZWN0/b3IvcmFpbnktY2xv/dWR5LXdlYXRoZXIt/Y29uZGl0aW9uLXZl/Y3Rvci1pY29uLXN1/bi1iZWhpbmQtcmFp/bi1jbG91ZC1pc29s/YXRlZC1yYWluLWNs/b3VkLWFuZC1zdW4u/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PXJIYi1fMVhVdmEz/M0g4elBiaFNKUXFU/NDRNSlBGaUE0S0hL/R3JGcGZaNVE9" class="weather-icon" >
+			<h1 class="temp">22°c</h1>
+			<h2 class="city">New York</h2>
+			<div class="details">
+				<div class="col">
+					<img src="https://imgs.search.brave.com/qy5M9z8VQBhxMjAGDPpUGNC7nwQ7gsbwnj22ybpi8_8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4t/aWNvbnMtcG5nLmZs/YXRpY29uLmNvbS8x/MjgvMjg5Mi8yODky/ODcxLnBuZw" >
+					<div>
+						<p class="humidity">50%</p>
+						<p>Humidity</p>
+
+
+					</div>
+					<div class="col">
+						<img src="https://imgs.search.brave.com/QTeazVdltr6r-Pr5ZyUn4Av0UUmMIfnEMdspNl0LEIE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5sb3JkaWNvbi5j/b20vaWNvbnMvd2ly/ZWQvZ3JhZGllbnQv/ODEyLXdpbmQuc3Zn">
+						<div>
+							<p class="wind">15 km/h</p>
+							<p>	Wind Speed</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+
+const apiKey = "e1bb3c2968689954eaad5a75b67f62e5";
+const apiUrl = "https://api.openweathermap.org/data/2.5/weather?lat=germany&lon=germany&appid=e1bb3c2968689954eaad5a75b67f62e5";	
+
+const searchBox = document.querySelector(".search input");
+const searchBtn = document.querySelector(".search button");
+const weatherIcon = document.querySelector(".weather-icon");
+    
+async function  checkWeather(city){
+	const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+
+	if(response.status == 404){
+		document.querySelector(".error").style.display = "block";
+		document.querySelector(".weather").style.display = "none";
+	}else{
+	var data = await response.json();
+
+	
+	
+	document.querySelector(".city").innerHTML = data.name;
+	document.querySelector(".temp").innerHTML = data.main.temp + "°c";
+	document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+	document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
+
+	if(data.weather[0].main == "Clouds"){
+		weatherIcon.src = "https://imgs.search.brave.com/MQRBl7ANFblsn-tXK7Hp7vDgOVIku3j2c0_mBxJ3bVQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMjIv/MzI3LzMzMC9zbWFs/bC9za3ktY2xvdWRz/LWFuZC1zdW4tdmVj/dG9yLmpwZw";
+	}
+	else if(data.weather[0].main == "Clear"){
+		weatherIcon.src = "https://imgs.search.brave.com/S46fFq-RVqI_Y_BNq_kY4BIm9WFMhxX-DDaXlB9zK8w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4t/aWNvbnMtcG5nLmZy/ZWVwaWsuY29tLzI1/Ni82OTc0LzY5NzQ4/MzMucG5nP3NlbXQ9/YWlzX2h5YnJpZA";
+	}
+	else if(data.weather[0].main == "Rain"){
+		weatherIcon.src = "https://imgs.search.brave.com/cq40IpCrxx5dDDQuErvKECuZsbNCShb299Gjjb0cWdg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMjIv/ODIyLzcxNC9zbWFs/bC9yYWlueS1hbmQt/Y2xvdWR5LW9uLXdo/aXRlLWJhY2tncm91/bmQtd2VhdGhlci1h/bmltYXRlZC1pY29u/LXZpZGVvLmpwZw";
+	}
+	else if(data.weather[0].main == "Drizzle"){
+		weatherIcon.src = "https://imgs.search.brave.com/eBTlrsrJOjfgYiUPKLaitvB74FxBKlsUDNZ7gTMBXn0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jbGlw/YXJ0LWxpYnJhcnku/Y29tL2ltYWdlX2dh/bGxlcnkvMTc3MTMy/LnBuZw";
+	}
+	else if(data.weather[0].main == "Mist"){
+		weatherIcon.src = "https://imgs.search.brave.com/AYSuKx4U7KeLU2MuWCItkQPsqOBNPYPIQsg_QtKIP5U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzE1LzA5LzUzLzcz/LzM2MF9GXzE1MDk1/MzczMTFfUThjSlJ4/RnEwbFBYcHd1MDRk/dzF0a2twVmdmWHhp/QncuanBn";
+	}
+	
+document.querySelector(".weather").style.display = "block";
+	document.querySelector(".error").style.display = "none";
+}
+
+}
+searchBtn.addEventListener("click", ()=>{
+	checkWeather(searchBox.value);
+})
+checkWeather();
+  </script>
+</body>
+</html>
